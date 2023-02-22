@@ -1,1 +1,4 @@
-Welcome to the prb-proxy wiki!
+Welcome to the PRBPRoxy wiki!
+
+- [Frontends](./Frontends)
+- [Targets](./targets)

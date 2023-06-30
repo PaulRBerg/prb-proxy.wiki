@@ -1,8 +1,8 @@
-# Wiki
+# PRBProxy
 
-Welcome to the PRBPRoxy wiki!
+Welcome to the PRBPRoxy wiki home page!
 
-## Documentation
+## Wikis
 
 - [Targets](./Targets): deep dive into proxy targets
 - [Plugins](./Plugins): deep dive into proxy plugins

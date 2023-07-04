@@ -45,3 +45,5 @@ contract ProxyPlugin is IPRBProxyPlugin, Hook {
 To make the flow work, the `ProxyPlugin` must be installed via `{PRBProxyRegistry.installPlugin}`.
 
 The example from above simply redirects the funds, originally sent from contract C to the proxy contract, to the owner of the proxy.
+
+You can see another good example in the Sablier's [v2-periphery](https://github.com/sablier-labs/v2-periphery/blob/a17edc8e290789f96ef9ddaf0e4d1c99d8ce1acf/src/SablierV2ProxyPlugin.sol).

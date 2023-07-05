@@ -35,7 +35,7 @@ contract ProxyPlugin is IPRBProxyPlugin, Hook {
     }
 
     // Implement the Hook interface
-    function onFoo(address asset) external override {
+    function onFoo(address asset) external {
         address owner = IPRBProxy(address(this)).owner();
         IERC20(asset).transfer(owner, 100); // transfer the funds received from {C.foo} to the owner of the proxy
     }

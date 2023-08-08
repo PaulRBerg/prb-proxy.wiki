@@ -7,6 +7,20 @@ There are two main benefits to employing a generic forwarding proxy like PRBProx
 1. **Modularity**: establishing a clear distinction between the core business logic of your protocol and the potentially more intricate, peripheral higher-level logic.
 2. **Extensibility without upgradeability**: users can delegate call to any targets, including those not even written yet.
 
+## Diagram
+
+Here's a diagram that shows a typical user flow that interacts with a proxy target:
+
+```mermaid
+flowchart LR;
+  PO((Proxy Owner))-- "execute" -->P;
+  P[Proxy];
+  PT[Proxy Target]
+  P-- "delegate call" -->PT;
+  PT-- "foo logic" -->P
+  P-- "foo" -->DP[DeFi Protocol];
+```
+
 ## ABI Encoding
 
 You interact with targets via the `execute` function:

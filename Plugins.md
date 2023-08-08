@@ -1,4 +1,4 @@
-Plugins are similar to [Targets](https://github.com/PaulRBerg/prb-proxy/wiki/Targets) in that both are stateless contracts, but their execution models differ significantly. The proxy's [fallback function](https://solidity-by-example.org/fallback/) checks whether the 4-byte selector (`msg.sig`) corresponds with any installed plugin, delegating calls accordingly when there is a match.
+Plugins are similar to [Targets](https://github.com/PaulRBerg/prb-proxy/wiki/Targets) in that both are stateless contracts, but their execution models differ significantly. The proxy's [fallback](https://solidity-by-example.org/fallback/) function checks whether the 4-byte selector (`msg.sig`) corresponds with any installed plugin, delegating calls accordingly when there is a match.
 
 While Targets require users to be proactive, Plugins enable the proxy to be reactive, allowing it to respond to calls made by other contracts. However, this also means that users should exercise caution when installing plugins since anyone can run any installed plugin on any user's proxy.
 

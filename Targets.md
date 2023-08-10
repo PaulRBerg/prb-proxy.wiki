@@ -1,10 +1,5 @@
 Targets are stateless contracts designed to interact with multiple functions of your protocol. The point is to compose multiple calls into one function so that your users need to perform fewer interactions. To do anything useful with PRBProxy, you need to either write a target contract or use one written by the community.
 
-There are two main benefits to employing a generic forwarding proxy like PRBProxy:
-
-1. **Modularity**: establishing a clear distinction between the core business logic of your protocol and the potentially more intricate, peripheral higher-level logic.
-2. **Extensibility without upgradeability**: users can delegate call to any Targets, including those not even written yet.
-
 ## Diagram
 
 Here's a diagram that shows a typical user flow that interacts with a proxy target:

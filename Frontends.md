@@ -24,7 +24,15 @@ If you want to let your users deploy a proxy via your UI, you do this via the `P
 Here's an example for `deploy`:
 
 ```typescript
-TODO
+// See the Viem docs:
+// - https://viem.sh/docs/clients/wallet.html
+// - https://viem.sh/docs/contract/writeContract.html
+await walletClient.writeContract({
+  address: "0x584009e9ede26e212182c9745f5c000191296a78",
+  abi: REGISTRY_ABI,
+  functionName: "deploy",
+  account, // your signer account
+});
 ```
 
 ## Compute Address
@@ -33,14 +41,14 @@ For this, you need to install the [`@prb/proxy`][npm-package].
 
 ```typescript
 import PRBProxy from "@prb/proxy/artifacts/PRBProxy.json";
-import { getContractAddress, toBytes } from "viem";
+import { getContractAddress, pad } from "viem";
 
-getContractAddress({ 
-  bytecode: PRBProxy.deployedBytecode.object,
-  from: "0x584009E9eDe26e212182c9745F5c000191296a78", // the same on all chains
+const proxyAddress = getContractAddress({ 
+  bytecode: PRBProxy.bytecode.object,
+  from: "0x584009e9ede26e212182c9745f5c000191296a78", // the same on all chains
   opcode: "CREATE2",
-  salt: toBytes(USER_ADDRESS), // insert your user address here
-})
+  salt: pad(USER_ADDRESS, { dir: "right" }), // insert your user address here
+});
 ```
 
 ## Subgraph
